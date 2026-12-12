@@ -55,7 +55,7 @@ async function startServer() {
     if (isRateLimited(clientIp)) {
       res.status(429).json({
         ok: false,
-        error: 'Too many messages sent recently. Please wait a few minutes or email support@getkestrelcrm.com directly.',
+        error: 'Too many messages sent recently. Please wait a few minutes or email support@veylocrm.com directly.',
       });
       return;
     }
@@ -81,7 +81,7 @@ async function startServer() {
       return;
     }
 
-    const referenceId = `KES-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const referenceId = `VYL-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const receivedAt = new Date().toISOString();
 
     res.status(200).json({
@@ -90,7 +90,7 @@ async function startServer() {
       receivedAt,
       topic,
       hasCompany: Boolean(company),
-      supportEmail: 'support@getkestrelcrm.com',
+      supportEmail: 'support@veylocrm.com',
     });
   });
 
@@ -114,7 +114,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Kestrel CRM website listening on http://localhost:${PORT}`);
+    console.log(`Veylo CRM website listening on http://localhost:${PORT}`);
   });
 }
 

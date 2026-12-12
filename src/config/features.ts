@@ -162,7 +162,7 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
       {
         id: 'feat-24',
         name: 'Zero Vendor Data Mining',
-        description: 'Prompts go straight to your AI provider; Kestrel never logs, trains, or views your text.',
+        description: 'Prompts go straight to your AI provider; Veylo never logs, trains, or views your text.',
       },
     ],
   },
@@ -213,7 +213,7 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
       {
         id: 'feat-31',
         name: 'Zero Shutdown Anxiety',
-        description: 'If Kestrel servers vanished tomorrow, your CRM continues working on your device.',
+        description: 'If Veylo servers vanished tomorrow, your CRM continues working on your device.',
       },
       {
         id: 'feat-32',
@@ -231,50 +231,5 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
         description: 'Control viewing, editing, and export permissions across all collaborative seats.',
       },
     ],
-  },
-];
-
-export interface RoadmapItem {
-  id: string;
-  title: string;
-  status: 'In Active Development' | 'Next Up' | 'Planned';
-  description: string;
-  quarter: string;
-  highlight?: boolean;
-}
-
-export const ROADMAP_ITEMS: RoadmapItem[] = [
-  {
-    id: 'road-1',
-    title: 'Two-Way Google & Outlook Calendar Sync',
-    status: 'In Active Development',
-    quarter: 'Q1 Priority',
-    highlight: true,
-    description:
-      'Seamless bidirectional sync between your CRM meetings and Google Calendar / Microsoft 365, with auto-logging to contact records.',
-  },
-  {
-    id: 'road-2',
-    title: 'Offline-First Native PWA Mobile Experience',
-    status: 'In Active Development',
-    quarter: 'Q2',
-    description:
-      'Full offline capability on iOS and Android with background sync to your BYOS storage when connectivity returns.',
-  },
-  {
-    id: 'road-3',
-    title: 'Custom Revenue Cohort & Funnel Visualizer',
-    status: 'Next Up',
-    quarter: 'Q2',
-    description:
-      'Interactive executive reports comparing deal velocity across marketing channels and rep performance cohorts.',
-  },
-  {
-    id: 'road-4',
-    title: 'Webhooks & Zapier / Make.com Direct Connectors',
-    status: 'Planned',
-    quarter: 'Q3',
-    description:
-      'Trigger webhooks on deal won/lost events and ingest leads from landing pages into your private storage.',
   },
 ];

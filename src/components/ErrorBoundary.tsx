@@ -36,7 +36,7 @@ export class ErrorBoundary extends Component<Props, State> {
     ) {
       return;
     }
-    console.error('Kestrel CRM Error Boundary caught:', error, errorInfo);
+    console.error('Veylo CRM Error Boundary caught:', error, errorInfo);
   }
 
   render() {

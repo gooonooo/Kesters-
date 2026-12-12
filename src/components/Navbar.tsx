@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, ShieldCheck, Database } from 'lucide-react';
+import { Menu, X, Play, ShieldCheck } from 'lucide-react';
 import { CRM_APP_DEMO_URL, CRM_APP_URL } from '../config/pricing';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   currentPath: string;
@@ -10,7 +11,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Close mobile drawer on route change or ESC
   useEffect(() => {
     setMobileOpen(false);
   }, [currentPath]);
@@ -23,22 +23,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Prevent background scroll when mobile drawer is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
     }
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [mobileOpen]);
 
   const navLinks = [
-    { label: 'Home', path: '/', isExternal: false },
-    { label: 'Features', path: '/features', isExternal: false },
-    { label: 'Pricing', path: '/pricing', isExternal: false },
-    { label: 'Live Demo', path: CRM_APP_DEMO_URL, isExternal: true },
-    { label: 'Setup Guides', path: '/docs', isExternal: false },
-    { label: 'Contact', path: '/contact', isExternal: false },
+    { label: 'Home', path: '/' },
+    { label: 'Features', path: '/features' },
+    { label: 'Pricing', path: '/pricing' },
+    { label: 'About', path: '/about' },
+    { label: 'Docs', path: '/docs' },
+    { label: 'Contact', path: '/contact' },
   ];
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -48,37 +50,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full kestrel-nav-glass transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Wordmark */}
+      <header className="sticky top-0 z-40 w-full veylo-nav-glass transition-all">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+          {/* Zone 1: Brand Wordmark & Bird Icon */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="flex items-center gap-2.5 text-[#09090B] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+            className="hover:opacity-95 transition-opacity whitespace-nowrap shrink-0"
+            aria-label="Veylo CRM Home"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#6D28D9] flex items-center justify-center text-white font-black text-base shadow-xs">
-              K
-            </div>
-            <span className="font-extrabold text-lg tracking-tight text-[#09090B]">
-              Kestrel <span className="text-[#6D28D9]">CRM</span>
-            </span>
+            <BrandLogo variant="light" />
           </a>
 
-          {/* Zone 2: 6 Clean Single-line Navigation Links (Desktop >= 1024px) */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#3F3F46]">
+          {/* Zone 2: Concise Single-Line Text Navigation Links (Desktop >= 1024px) */}
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#3F3F46]" aria-label="Main navigation">
             {navLinks.map((link) => {
-              const active = !link.isExternal && currentPath === link.path;
-              if (link.isExternal) {
-                return (
-                  <a
-                    key={link.path}
-                    href={link.path}
-                    className="hover:text-[#09090B] transition-colors whitespace-nowrap shrink-0 py-1"
-                  >
-                    {link.label}
-                  </a>
-                );
-              }
+              const active = (currentPath.replace(/\/$/, '') || '/') === link.path;
               return (
                 <a
                   key={link.path}
@@ -96,17 +83,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             })}
           </nav>
 
-          {/* Zone 3: 1 Primary CTA Button + Mobile Hamburger */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Sticky "Start Free Demo" Aura Primary Button + Mobile Hamburger */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <a
-              href={CRM_APP_URL}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#6D28D9] hover:bg-[#5B21B6] rounded-xl transition-all shadow-xs hover:shadow-sm whitespace-nowrap shrink-0"
+              href={CRM_APP_DEMO_URL}
+              className="veylo-aura-cta veylo-blue-glow inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl whitespace-nowrap shrink-0"
             >
-              <span>Get Started</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <Play className="w-3.5 h-3.5 fill-white" />
+              <span>Start Free Demo</span>
             </a>
 
-            {/* Mobile Hamburger Trigger (< 1024px) */}
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -122,24 +108,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       {/* Slide-over Mobile Drawer (< 1024px) */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-950/45 backdrop-blur-xs transition-opacity"
             onClick={() => setMobileOpen(false)}
           />
 
-          {/* Drawer Panel */}
-          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#FFFFFF] shadow-xl p-6 flex flex-col justify-between overflow-y-auto">
+          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#FFFFFF] shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-[#E4E4E7] mb-6">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-[#6D28D9] flex items-center justify-center text-white font-bold text-sm">
-                    K
-                  </div>
-                  <span className="font-extrabold text-base tracking-tight text-[#09090B]">
-                    Kestrel <span className="text-[#6D28D9]">CRM</span>
-                  </span>
-                </div>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    handleLinkClick(e, '/');
+                    setMobileOpen(false);
+                  }}
+                  aria-label="Veylo CRM Home"
+                >
+                  <BrandLogo variant="light" />
+                </a>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
@@ -150,21 +136,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 </button>
               </div>
 
-              <nav className="flex flex-col gap-2">
+              <nav className="flex flex-col gap-1.5">
                 {navLinks.map((link) => {
-                  const active = !link.isExternal && currentPath === link.path;
-                  if (link.isExternal) {
-                    return (
-                      <a
-                        key={link.path}
-                        href={link.path}
-                        onClick={() => setMobileOpen(false)}
-                        className="px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors text-[#3F3F46] hover:bg-[#FAFAFA] hover:text-[#09090B]"
-                      >
-                        {link.label}
-                      </a>
-                    );
-                  }
+                  const active = (currentPath.replace(/\/$/, '') || '/') === link.path;
                   return (
                     <a
                       key={link.path}
@@ -173,7 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                         handleLinkClick(e, link.path);
                         setMobileOpen(false);
                       }}
-                      className={`px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                      className={`px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                         active
                           ? 'bg-[#F5F3FF] text-[#6D28D9]'
                           : 'text-[#3F3F46] hover:bg-[#FAFAFA] hover:text-[#09090B]'
@@ -187,20 +161,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
               <div className="mt-6 pt-6 border-t border-[#E4E4E7] space-y-3">
                 <a
-                  href={CRM_APP_URL}
+                  href={CRM_APP_DEMO_URL}
                   onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#6D28D9] hover:bg-[#5B21B6] rounded-xl transition-all shadow-xs"
+                  className="veylo-aura-cta w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl shadow-xs"
                 >
-                  <span>Get Started Upfront</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <Play className="w-4 h-4 fill-white" />
+                  <span>Start Free Demo</span>
                 </a>
 
                 <a
-                  href={CRM_APP_DEMO_URL}
+                  href={CRM_APP_URL}
                   onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#09090B] bg-[#FAFAFA] hover:bg-[#F4F4F5] border border-[#E4E4E7] rounded-xl transition-all"
+                  className="veylo-aura-cta w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#6D28D9] hover:bg-[#5B21B6] rounded-xl shadow-xs"
                 >
-                  <span>Try Interactive Demo</span>
+                  <span>Get Veylo CRM</span>
                 </a>
               </div>
             </div>

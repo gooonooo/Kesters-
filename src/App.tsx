@@ -9,6 +9,7 @@ import { ContactPage } from './pages/ContactPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
 import { RefundPolicyPage } from './pages/RefundPolicyPage';
+import { AboutPage } from './pages/AboutPage';
 import { CRM_APP_DEMO_URL, CRM_APP_URL } from './config/pricing';
 
 export default function App() {
@@ -59,6 +60,8 @@ export default function App() {
         return <FeaturesPage onNavigate={navigate} />;
       case '/pricing':
         return <PricingPage onNavigate={navigate} />;
+      case '/about':
+        return <AboutPage onNavigate={navigate} />;
       case '/docs':
         return <DocsPage />;
       case '/contact':

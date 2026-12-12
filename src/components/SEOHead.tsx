@@ -24,8 +24,10 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ title, description, canonicalP
     setMeta('description', description);
     setMeta('og:title', title, true);
     setMeta('og:description', description, true);
+    setMeta('og:image', 'https://veylocrm.com/android-chrome-512x512.png', true);
     setMeta('twitter:title', title);
     setMeta('twitter:description', description);
+    setMeta('twitter:image', 'https://veylocrm.com/android-chrome-512x512.png');
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -33,7 +35,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ title, description, canonicalP
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://getkestrelcrm.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://veylocrm.com';
     canonical.setAttribute('href', `${origin}${canonicalPath === '/' ? '' : canonicalPath}`);
   }, [title, description, canonicalPath]);
 

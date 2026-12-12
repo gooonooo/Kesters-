@@ -21,19 +21,19 @@ export const SETUP_GUIDES: SetupGuide[] = [
   {
     id: 'quick-start',
     slug: 'quick-start',
-    title: 'Quick Start: Using Kestrel CRM in 5 Minutes',
+    title: 'Quick Start: Using Veylo CRM in 5 Minutes',
     subtitle: 'From zero to your first tracked deal in under five minutes without complex onboarding.',
     estimatedMinutes: '5 min read',
     badge: 'Beginner',
     overview:
-      'Kestrel CRM is designed to be usable the second you launch it. You can explore immediately in sandbox mode or link your personal cloud storage to begin logging real deals.',
+      'Veylo CRM is designed to be usable the second you launch it. You can explore immediately in sandbox mode or link your personal cloud storage to begin logging real deals.',
     steps: [
       {
-        title: 'Step 1: Launch Kestrel in Your Browser',
+        title: 'Step 1: Launch Veylo in Your Browser',
         description:
-          'Open https://app.getkestrelcrm.com in Chrome, Edge, Safari, or Firefox. No software installation is required; Kestrel runs as a fast local-first web app.',
+          'Open https://app.veylocrm.com in Chrome, Edge, Safari, or Firefox. No software installation is required; Veylo runs as a fast local-first web app.',
         tips: [
-          'Add Kestrel as a Chrome or Edge PWA app for a native windowed desktop experience.',
+          'Add Veylo as a Chrome or Edge PWA app for a native windowed desktop experience.',
           'Try launching with ?demo=true to experiment with preloaded dummy pipeline data first.',
         ],
       },
@@ -67,7 +67,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estimatedMinutes: '6 min read',
     badge: 'AI Setup',
     overview:
-      'Instead of charging you $30–$80/user/mo for AI, Kestrel lets you bring your own key directly from Google AI Studio or OpenAI. For 95% of sales teams, Google Gemini 1.5/2.0 Flash is 100% free under everyday tier limits.',
+      'Instead of charging you $30–$80/user/mo for AI, Veylo lets you bring your own key directly from Google AI Studio or OpenAI. For 95% of sales teams, Google Gemini 1.5/2.0 Flash is 100% free under everyday tier limits.',
     steps: [
       {
         title: 'Option A: Getting a Free Google Gemini API Key (Recommended)',
@@ -76,7 +76,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
         codeSnippet: 'AIzaSyA... (Google Gemini 1.5 / 2.0 Flash supported)',
         tips: [
           'Gemini Flash provides generous free requests per minute—ideal for daily CRM summaries.',
-          'Your API key is stored securely in your browser and sent directly to Google. Kestrel servers never intercept it.',
+          'Your API key is stored securely in your browser and sent directly to Google. Veylo servers never intercept it.',
         ],
       },
       {
@@ -86,9 +86,9 @@ export const SETUP_GUIDES: SetupGuide[] = [
         codeSnippet: 'sk-proj-... (GPT-4o mini or GPT-4o supported)',
       },
       {
-        title: 'Step 3: Paste Key into Kestrel CRM Settings',
+        title: 'Step 3: Paste Key into Veylo CRM Settings',
         description:
-          'Inside Kestrel CRM, navigate to Settings → AI Copilot. Select your provider (Google Gemini or OpenAI), paste your key into the secure field, and click "Test Connection".',
+          'Inside Veylo CRM, navigate to Settings → AI Copilot. Select your provider (Google Gemini or OpenAI), paste your key into the secure field, and click "Test Connection".',
       },
       {
         title: 'Step 4: Test Deal Summary & Email Drafting',
@@ -105,31 +105,31 @@ export const SETUP_GUIDES: SetupGuide[] = [
     estimatedMinutes: '7 min read',
     badge: 'Data Sovereignty',
     overview:
-      'Bring Your Own Storage (BYOS) means your CRM database is stored in files you own. Kestrel uses client-side encryption and direct cloud APIs to keep your data synchronised across your devices.',
+      'Bring Your Own Storage (BYOS) means your CRM database is stored in files you own. Veylo uses client-side encryption and direct cloud APIs to keep your data synchronised across your devices.',
     steps: [
       {
         title: 'Method 1: Google Drive (AppFolder Isolation)',
         description:
-          'Click Settings → Storage → Google Drive. Complete the standard Google OAuth popup. Kestrel requests only `drive.file` and `drive.appdata` permissions, keeping the CRM database safely isolated inside a hidden private application folder in your Google Drive.',
+          'Click Settings → Storage → Google Drive. Complete the standard Google OAuth popup. Veylo requests only `drive.file` and `drive.appdata` permissions, keeping the CRM database safely isolated inside a hidden private application folder in your Google Drive.',
         tips: [
-          'Kestrel CANNOT access your personal Google Docs, Sheets, or photos.',
-          'Re-syncing on another laptop takes 5 seconds: just sign into the same Google account in Kestrel.',
+          'Veylo CANNOT access your personal Google Docs, Sheets, or photos.',
+          'Re-syncing on another laptop takes 5 seconds: just sign into the same Google account in Veylo.',
         ],
       },
       {
         title: 'Method 2: Microsoft OneDrive & SharePoint',
         description:
-          'Select Microsoft OneDrive in Storage Settings. Authorize via your personal Microsoft or work Microsoft 365 tenant. Data is persisted into your OneDrive `Apps/KestrelCRM` directory.',
+          'Select Microsoft OneDrive in Storage Settings. Authorize via your personal Microsoft or work Microsoft 365 tenant. Data is persisted into your OneDrive `Apps/VeyloCRM` directory.',
       },
       {
         title: 'Method 3: Dropbox Sync',
         description:
-          'Select Dropbox, sign in, and authorize the sandboxed App Folder. Kestrel writes JSON snapshot records and media attachments directly to your Dropbox.',
+          'Select Dropbox, sign in, and authorize the sandboxed App Folder. Veylo writes JSON snapshot records and media attachments directly to your Dropbox.',
       },
       {
         title: 'Method 4: Local Hard Drive Folder (Air-Gapped & Local-Only)',
         description:
-          'If you work in a high-security environment and want zero cloud dependencies, choose "Local Folder". Kestrel uses the browser File System Access API to read and write database files directly on your local SSD/hard disk.',
+          'If you work in a high-security environment and want zero cloud dependencies, choose "Local Folder". Veylo uses the browser File System Access API to read and write database files directly on your local SSD/hard disk.',
       },
     ],
   },
@@ -137,11 +137,11 @@ export const SETUP_GUIDES: SetupGuide[] = [
     id: 'migration-guide',
     slug: 'migration-guide',
     title: 'Migration Guide: Importing from Salesforce, HubSpot, Pipedrive, Zoho & CSV',
-    subtitle: 'Transfer your contacts, accounts, and active pipelines into Kestrel without losing notes.',
+    subtitle: 'Transfer your contacts, accounts, and active pipelines into Veylo without losing notes.',
     estimatedMinutes: '8 min read',
     badge: 'Migration',
     overview:
-      'Migrating from an expensive legacy CRM takes under 5 minutes using Kestrel’s Universal CSV Importer. We automatically detect standard fields like First Name, Email, Phone, Company, Deal Stage, and Deal Amount.',
+      'Migrating from an expensive legacy CRM takes under 5 minutes using Veylo’s Universal CSV Importer. We automatically detect standard fields like First Name, Email, Phone, Company, Deal Stage, and Deal Amount.',
     steps: [
       {
         title: 'Step 1: Export Your CSVs from Your Old CRM',
@@ -149,14 +149,14 @@ export const SETUP_GUIDES: SetupGuide[] = [
           '• HubSpot: Contacts → Export → CSV (select "All properties")\n• Salesforce: Reports → Contacts & Deals Report → Export Details (CSV)\n• Pipedrive: Tools → Export data → Deals / People (CSV)\n• Zoho CRM: Setup → Data Administration → Export (CSV)',
       },
       {
-        title: 'Step 2: Open Kestrel CSV Importer',
+        title: 'Step 2: Open Veylo CSV Importer',
         description:
-          'In Kestrel CRM, click Settings → Import & Export → "Import CSV". Drag and drop your exported contacts or deals file.',
+          'In Veylo CRM, click Settings → Import & Export → "Import CSV". Drag and drop your exported contacts or deals file.',
       },
       {
         title: 'Step 3: Confirm Automatic Column Mapping',
         description:
-          'Kestrel inspects your CSV headers and matches them to standard fields. If you have custom fields (e.g. "Lead Source", "Contract Tier"), Kestrel will automatically create matching custom fields.',
+          'Veylo inspects your CSV headers and matches them to standard fields. If you have custom fields (e.g. "Lead Source", "Contract Tier"), Veylo will automatically create matching custom fields.',
         tips: [
           'Preview the first 5 rows before importing to ensure phone numbers and currency symbols parse cleanly.',
           'Duplicate detection runs automatically to prevent re-importing existing contacts.',
@@ -173,16 +173,16 @@ export const SETUP_GUIDES: SetupGuide[] = [
     id: 'outreach-guide',
     slug: 'outreach-guide',
     title: 'Outreach Guide: Zero-Fee WhatsApp & Gmail/Outlook/Zoho SMTP Setup',
-    subtitle: 'Communicate with prospects directly from Kestrel without paying per-message Twilio fees.',
+    subtitle: 'Communicate with prospects directly from Veylo without paying per-message Twilio fees.',
     estimatedMinutes: '6 min read',
     badge: 'Comms Setup',
     overview:
-      'Why pay high third-party API surcharges to email your own clients? Kestrel connects directly to WhatsApp Web, Gmail, Outlook, and custom SMTP relays, giving you zero-fee multichannel outreach.',
+      'Why pay high third-party API surcharges to email your own clients? Veylo connects directly to WhatsApp Web, Gmail, Outlook, and custom SMTP relays, giving you zero-fee multichannel outreach.',
     steps: [
       {
         title: 'Step 1: Set Up Zero-Fee WhatsApp Web Integration',
         description:
-          'In Kestrel, every contact with a valid phone number displays a WhatsApp icon. Clicking this icon opens WhatsApp Web (or desktop app) with your pre-filled, personalized CRM template. Zero Twilio fees and zero setup hurdles.',
+          'In Veylo, every contact with a valid phone number displays a WhatsApp icon. Clicking this icon opens WhatsApp Web (or desktop app) with your pre-filled, personalized CRM template. Zero Twilio fees and zero setup hurdles.',
       },
       {
         title: 'Step 2: Connect Your SMTP for 1-to-1 Emailing',
@@ -202,7 +202,7 @@ export const SETUP_GUIDES: SetupGuide[] = [
       {
         title: 'Step 4: Log Outreach Activity Directly to Contact Timeline',
         description:
-          'Every email or WhatsApp sent from Kestrel is timestamped and saved into the contact’s 360° activity timeline so your whole team knows when the client was last touched.',
+          'Every email or WhatsApp sent from Veylo is timestamped and saved into the contact’s 360° activity timeline so your whole team knows when the client was last touched.',
       },
     ],
   },

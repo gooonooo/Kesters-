@@ -20,7 +20,7 @@ export interface SeatAddonPack {
 }
 
 export const CRM_APP_URL =
-  (import.meta.env.VITE_CRM_APP_URL as string | undefined)?.trim() || 'https://app.getkestrelcrm.com';
+  (import.meta.env.VITE_CRM_APP_URL as string | undefined)?.trim() || 'https://app.veylocrm.com';
 
 export const CRM_APP_DEMO_URL = `${CRM_APP_URL}?demo=true`;
 

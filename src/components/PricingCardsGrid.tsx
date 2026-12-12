@@ -21,8 +21,8 @@ export const PricingCardsGrid: React.FC<PricingCardsGridProps> = ({
             key={plan.id}
             className={`rounded-2xl p-6 flex flex-col justify-between transition-all ${
               isPopular
-                ? 'kestrel-card-popular ring-1 ring-[#6D28D9]'
-                : 'kestrel-card hover:border-[#DDD6FE]'
+                ? 'veylo-card-popular ring-1 ring-[#6D28D9]'
+                : 'veylo-card hover:border-[#DDD6FE]'
             }`}
           >
             <div className="space-y-4">
@@ -40,7 +40,7 @@ export const PricingCardsGrid: React.FC<PricingCardsGridProps> = ({
                 )}
               </div>
 
-              {/* Row 2: Price at the top - spacious min-h-[104px] with NO line-clamp or overflow slicing */}
+              {/* Row 2: Price at the top */}
               <div className="py-3 border-y border-[#FAFAFA] min-h-[104px] flex flex-col justify-start">
                 <div className="flex items-baseline gap-1.5">
                   <span className="text-4xl font-extrabold font-mono text-[#09090B] tabular-nums tracking-tight">
@@ -53,7 +53,7 @@ export const PricingCardsGrid: React.FC<PricingCardsGridProps> = ({
                 </p>
               </div>
 
-              {/* Row 3: Title & Seats below the price - min-h-[58px] */}
+              {/* Row 3: Title & Seats below the price */}
               <div className="min-h-[58px] flex flex-col justify-start">
                 <h3 className="text-lg xl:text-xl font-bold text-[#09090B] leading-tight tracking-tight">
                   {plan.name}
@@ -61,12 +61,12 @@ export const PricingCardsGrid: React.FC<PricingCardsGridProps> = ({
                 <p className="text-xs font-semibold text-[#6D28D9] mt-1">{plan.seatsLabel}</p>
               </div>
 
-              {/* Row 4: Description Box - min-h-[52px] with NO line-clamp so sentences are complete without ellipsis */}
+              {/* Row 4: Description Box */}
               <div className="min-h-[52px] flex flex-col justify-start">
                 <p className="text-xs text-[#3F3F46] leading-relaxed">{plan.description}</p>
               </div>
 
-              {/* Row 5: Tiered Bullets - min-h-[38px] per item */}
+              {/* Row 5: Tiered Bullets */}
               <ul className="space-y-2 pt-2 text-xs text-[#3F3F46]">
                 {bullets.map((feat, i) => {
                   const isNonRefundable = feat.toLowerCase().includes('non-refundable');

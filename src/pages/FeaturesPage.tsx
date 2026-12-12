@@ -1,31 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  Bot,
-  Calendar,
   Check,
-  ChevronRight,
   Database,
   FileText,
-  Filter,
   Kanban,
   MessageSquare,
+  Play,
   Search,
   ShieldCheck,
   Sparkles,
   Users,
-  WifiOff,
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
-import { FEATURE_PILLARS, ROADMAP_ITEMS } from '../config/features';
+import { RealProductShowcase } from '../components/RealProductShowcase';
+import { DeckFlipShowcase } from '../components/DeckFlipShowcase';
+import { Reveal } from '../components/Reveal';
+import { FEATURE_PILLARS } from '../config/features';
+import { CRM_APP_DEMO_URL, CRM_APP_URL } from '../config/pricing';
 
 interface FeaturesPageProps {
   onNavigate: (path: string) => void;
 }
 
 export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
-  const [activeFilter, setActiveFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [activePillarNumber, setActivePillarNumber] = useState<string>(FEATURE_PILLARS[0].number);
+  const pillarRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
@@ -35,24 +36,23 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
   const getPillarIcon = (name: string) => {
     switch (name) {
       case 'Kanban':
-        return <Kanban className="w-5 h-5 text-[#6D28D9]" />;
+        return <Kanban className="w-5 h-5 text-[#2563EB]" />;
       case 'Users':
         return <Users className="w-5 h-5 text-[#6D28D9]" />;
       case 'FileText':
-        return <FileText className="w-5 h-5 text-[#6D28D9]" />;
+        return <FileText className="w-5 h-5 text-[#2563EB]" />;
       case 'Sparkles':
         return <Sparkles className="w-5 h-5 text-[#6D28D9]" />;
       case 'MessageSquare':
-        return <MessageSquare className="w-5 h-5 text-[#6D28D9]" />;
+        return <MessageSquare className="w-5 h-5 text-[#10B981]" />;
       case 'ShieldCheck':
-        return <ShieldCheck className="w-5 h-5 text-[#6D28D9]" />;
+        return <ShieldCheck className="w-5 h-5 text-[#10B981]" />;
       default:
         return <Database className="w-5 h-5 text-[#6D28D9]" />;
     }
   };
 
   const filteredPillars = FEATURE_PILLARS.map((pillar) => {
-    const matchesCategory = activeFilter === 'all' || pillar.title.toLowerCase().includes(activeFilter.toLowerCase());
     const matchedFeatures = pillar.features.filter(
       (f) =>
         f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -60,211 +60,267 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
     );
     return {
       ...pillar,
-      visible: matchesCategory && (searchQuery ? matchedFeatures.length > 0 : true),
+      visible: searchQuery ? matchedFeatures.length > 0 : true,
       features: searchQuery ? matchedFeatures : pillar.features,
     };
   }).filter((p) => p.visible);
 
+  // 'Scroll Select' Active Highlight: smoothly tracks which pillar section is in view
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const num = entry.target.getAttribute('data-pillar-number');
+            if (num) setActivePillarNumber(num);
+          }
+        });
+      },
+      { rootMargin: '-28% 0px -55% 0px', threshold: 0.01 }
+    );
+
+    Object.values(pillarRefs.current).forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [searchQuery]);
+
+  const scrollToPillar = (pillarNumber: string) => {
+    setActivePillarNumber(pillarNumber);
+    const el = pillarRefs.current[pillarNumber];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const activeIndex = Math.max(
+    0,
+    FEATURE_PILLARS.findIndex((p) => p.number === activePillarNumber)
+  );
+
   return (
     <div className="w-full">
       <SEOHead
-        title="Features & Capabilities — All 34 Pillars & Roadmap | Kestrel CRM"
-        description="Explore all 34 capabilities of Kestrel CRM across Pipeline Operations, Contact Intelligence, Quotes, BYOK AI, Zero-Fee Outreach, and BYOS Sovereignty."
+        title="Features & Capabilities — All 34 Live CRM Pillars | Veylo CRM"
+        description="Explore all 34 live, production-ready capabilities of Veylo CRM across Pipeline Operations, Contact Intelligence, Quotes, BYOK AI, Zero-Fee Outreach, and BYOS Sovereignty."
         canonicalPath="/features"
       />
 
       {/* Header Banner */}
-      <section className="pt-12 pb-16 bg-[#FAFAFA] border-b border-[#E4E4E7]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F5F3FF] text-[#6D28D9] border border-[#DDD6FE]">
-            <span>Complete Capability Catalog</span>
+      <section className="pt-16 pb-20 veylo-hero-mesh border-b border-[#E4E4E7]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <div className="veylo-aura-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#FFFFFF] text-[#6D28D9] border border-[#DDD6FE]">
+            <span>All 34 Pro Features</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-[#10B981]">Live & Production-Ready Today</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#09090B]">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#09090B] leading-[1.08]">
             All 34 CRM Capabilities. <br className="hidden sm:inline" />
             <span className="text-[#6D28D9]">Zero Gated Add-On Paywalls.</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#3F3F46] max-w-2xl mx-auto leading-relaxed">
-            Every pass tier grants full access to all 34 core features. No artificial "Enterprise only" locks on custom fields, export tools, or pipeline stages.
+          <p className="text-base sm:text-lg text-[#3F3F46] max-w-2xl mx-auto leading-relaxed">
+            Every pass tier unlocks every live feature today. No artificial Enterprise paywalls on custom fields, exports, or outreach channels.
           </p>
 
-          {/* Quick Search & Filter Controls */}
-          <div className="max-w-xl mx-auto pt-6 flex flex-col sm:flex-row items-center gap-3">
+          {/* Search Input */}
+          <div className="max-w-xl mx-auto pt-4">
             <div className="relative w-full">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
               <input
                 type="text"
-                placeholder="Search across all 34 capabilities..."
+                placeholder="Search across all 34 live capabilities (e.g. Kanban, Gmail, AI, BYOS)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-xs bg-[#FFFFFF] border border-[#E4E4E7] rounded-xl text-[#09090B] kestrel-input"
+                className="w-full pl-10 pr-16 py-3 text-sm bg-[#FFFFFF] border border-[#E4E4E7] rounded-xl text-[#09090B] veylo-input shadow-2xs"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#6D28D9] font-semibold"
+                >
+                  Clear
+                </button>
+              )}
             </div>
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="text-xs text-[#6D28D9] font-medium shrink-0"
-              >
-                Clear
-              </button>
-            )}
           </div>
         </div>
       </section>
 
-      {/* 6 Structured Pillars */}
-      <section className="py-16 bg-[#FFFFFF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {filteredPillars.map((pillar) => (
-            <div key={pillar.number} className="space-y-6">
-              {/* Pillar Title Banner */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E4E4E7]">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] flex items-center justify-center">
-                    {getPillarIcon(pillar.iconName)}
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-[#6D28D9]">{pillar.number}</span>
-                      <h2 className="text-xl font-bold text-[#09090B]">{pillar.title}</h2>
-                    </div>
-                    <p className="text-xs text-[#71717A] mt-0.5">{pillar.subtitle}</p>
-                  </div>
-                </div>
+      {/* Real App Simple Mode vs Complete Mode Visual Comparison + 3D Deck Flip */}
+      <section className="py-20 bg-[#FFFFFF] border-b border-[#E4E4E7]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+          <Reveal>
+            <RealProductShowcase
+              title="Two Workflows Inside One App"
+              subtitle="Start in Simple Mode for effortless daily closing, or toggle Complete Mode anytime for full executive pipeline analytics."
+            />
+          </Reveal>
 
-                <span className="text-xs font-mono text-[#71717A]">
-                  {pillar.features.length} {pillar.features.length === 1 ? 'Feature' : 'Features'}
-                </span>
-              </div>
+          <Reveal>
+            <div className="pt-8 border-t border-[#E4E4E7]">
+              <DeckFlipShowcase />
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-              {/* Grid of features in this pillar */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {pillar.features.map((feature) => (
-                  <div
-                    key={feature.id}
-                    className="p-5 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] hover:bg-[#FFFFFF] hover:border-[#6D28D9] transition-all flex flex-col justify-between"
+      {/* Sticky 'Scroll Select' Active Pillar Highlight Bar */}
+      <div className="sticky top-16 z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E4E4E7]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+          {/* Desktop Equal-Column Gliding Pill Track */}
+          <div className="hidden lg:block relative p-1 bg-[#F4F4F5] border border-[#E4E4E7] rounded-xl">
+            <span
+              aria-hidden="true"
+              style={{ transform: `translateX(${activeIndex * 100}%)` }}
+              className="veylo-spring-pill absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/6)] rounded-lg bg-[#6D28D9] shadow-xs"
+            />
+            <div className="relative z-10 grid grid-cols-6 gap-0">
+              {FEATURE_PILLARS.map((p) => {
+                const isActive = p.number === activePillarNumber;
+                return (
+                  <button
+                    key={p.number}
+                    type="button"
+                    onClick={() => scrollToPillar(p.number)}
+                    className={`px-3 py-2 text-xs font-bold rounded-lg transition-colors truncate ${
+                      isActive ? 'text-white' : 'text-[#3F3F46] hover:text-[#09090B]'
+                    }`}
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-sm font-bold text-[#09090B]">{feature.name}</h3>
-                        <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
-                      </div>
-                      <p className="text-xs text-[#3F3F46] leading-relaxed">{feature.description}</p>
-                    </div>
+                    {p.number}. {p.title.split(' ')[0]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-                    <div className="pt-4 mt-3 border-t border-[#E4E4E7]/60 flex items-center justify-between text-[11px] font-mono text-[#71717A]">
-                      <span>Included in All Passes</span>
-                      <span className="text-[#10B981]">Active</span>
+          {/* Mobile Horizontal Pillar Jump Bar */}
+          <div className="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-1">
+            {FEATURE_PILLARS.map((p) => {
+              const isActive = p.number === activePillarNumber;
+              return (
+                <button
+                  key={p.number}
+                  type="button"
+                  onClick={() => scrollToPillar(p.number)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
+                    isActive
+                      ? 'bg-[#6D28D9] text-white shadow-2xs'
+                      : 'bg-[#FAFAFA] text-[#3F3F46] border border-[#E4E4E7]'
+                  }`}
+                >
+                  {p.number}. {p.title.split(' ')[0]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* 6 Structured Live Pillars (No Roadmap Section) */}
+      <section className="py-24 bg-[#FAFAFA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+          {filteredPillars.map((pillar) => (
+            <div
+              key={pillar.number}
+              data-pillar-number={pillar.number}
+              ref={(el) => {
+                pillarRefs.current[pillar.number] = el;
+              }}
+              className="scroll-mt-36 space-y-8"
+            >
+              <Reveal>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E4E4E7]">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-center shadow-2xs shrink-0">
+                      {getPillarIcon(pillar.iconName)}
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xs font-mono font-bold text-[#6D28D9]">{pillar.number}.</span>
+                        <h2 className="text-2xl font-bold text-[#09090B]">{pillar.title}</h2>
+                      </div>
+                      <p className="text-sm text-[#71717A] mt-0.5">{pillar.subtitle}</p>
                     </div>
                   </div>
+
+                  <span className="text-xs font-mono text-[#71717A]">
+                    {pillar.features.length} {pillar.features.length === 1 ? 'Feature' : 'Features'}
+                  </span>
+                </div>
+              </Reveal>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {pillar.features.map((feature, fIdx) => (
+                  <Reveal key={feature.id} delayMs={Math.min(fIdx * 40, 160)}>
+                    <div className="veylo-card p-6 rounded-2xl h-full flex flex-col justify-between">
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-base font-bold text-[#09090B]">{feature.name}</h3>
+                          <Check className="w-4 h-4 text-[#10B981] shrink-0" />
+                        </div>
+                        <p className="text-sm text-[#3F3F46] leading-relaxed">{feature.description}</p>
+                      </div>
+
+                      <div className="pt-4 mt-4 border-t border-[#E4E4E7]/70 flex items-center justify-between text-xs font-mono text-[#71717A]">
+                        <span>Included in All Passes</span>
+                        <span className="text-[#10B981] font-semibold">Live</span>
+                      </div>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
           ))}
 
           {filteredPillars.length === 0 && (
-            <div className="text-center py-12 text-[#71717A] text-sm">
-              No features match "{searchQuery}". Try searching for "Kanban", "AI", "WhatsApp", or "Google Drive".
+            <div className="text-center py-14 text-[#71717A] text-base">
+              No features match "{searchQuery}". Try searching for "Kanban", "AI", "Gmail", or "Google Drive".
             </div>
           )}
         </div>
       </section>
 
-      {/* Included Updates Roadmap Section */}
-      <section className="py-20 bg-[#FAFAFA] border-t border-[#E4E4E7]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">Future Value Guarantee</span>
-            <h2 className="text-3xl font-extrabold text-[#09090B] mt-1">
-              Included Updates Roadmap
-            </h2>
-            <p className="text-sm text-[#71717A] mt-2">
-              Every multi-year pass includes all future software updates at zero extra charge. No "version upgrade" fees.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ROADMAP_ITEMS.map((item) => (
-              <div
-                key={item.id}
-                className={`p-6 rounded-2xl border flex flex-col justify-between transition-all ${
-                  item.highlight
-                    ? 'bg-[#FFFFFF] border-[#6D28D9] shadow-md ring-1 ring-[#6D28D9]'
-                    : 'bg-[#FFFFFF] border-[#E4E4E7]'
-                }`}
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] font-bold text-[#6D28D9]">{item.quarter}</span>
-                    <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
-                        item.status === 'In Active Development'
-                          ? 'bg-[#ECFDF5] text-[#10B981] border border-[#A7F3D0]'
-                          : 'bg-[#F4F4F5] text-[#71717A]'
-                      }`}
-                    >
-                      {item.status}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-bold text-[#09090B]">{item.title}</h3>
-                  <p className="text-xs text-[#3F3F46] leading-relaxed">{item.description}</p>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-[#E4E4E7] text-[11px] text-[#71717A]">
-                  Automatic OTA deployment for pass holders
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Two-Way Calendar Sync Highlight Callout */}
-          <div className="mt-10 p-6 bg-[#FFFFFF] border border-[#DDD6FE] rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#F5F3FF] text-[#6D28D9] flex items-center justify-center shrink-0">
-                <Calendar className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-[#09090B]">
-                  Two-Way Google & Outlook Calendar Sync (Q1 Milestone)
-                </h4>
-                <p className="text-xs text-[#3F3F46] mt-0.5 max-w-xl">
-                  Automatically sync sales meetings and demo invites into contact histories without requiring complex third-party connectors.
-                </p>
+      {/* Navy CTA Footer Block */}
+      <section className="py-20 veylo-navy-surface text-white">
+        <div className="max-w-4xl mx-auto px-4 text-center space-y-5">
+          <Reveal>
+            <div className="space-y-5">
+              <h2 className="text-3xl sm:text-4xl font-extrabold">Ready to Try Simple & Complete Modes?</h2>
+              <p className="text-base text-slate-300">
+                Test all 34 live capabilities in our interactive demo or pick an upfront pass with zero auto-renew traps.
+              </p>
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a
+                  href={CRM_APP_DEMO_URL}
+                  className="veylo-aura-cta w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl"
+                >
+                  <Play className="w-4 h-4 fill-white" />
+                  <span>Start Free Demo</span>
+                </a>
+                <a
+                  href={CRM_APP_URL}
+                  className="veylo-aura-cta w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#0F172A] bg-white hover:bg-[#F5F3FF] rounded-xl"
+                >
+                  <span>Get Veylo CRM</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="/pricing"
+                  onClick={(e) => handleNav(e, '/pricing')}
+                  className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-[#93C5FD] hover:text-white transition-colors"
+                >
+                  <span>Compare Passes</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             </div>
-
-            <a
-              href="/pricing"
-              onClick={(e) => handleNav(e, '/pricing')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#6D28D9] hover:bg-[#5B21B6] rounded-xl transition-all shrink-0"
-            >
-              <span>Lock In Your Pass</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Footer Block */}
-      <section className="py-16 bg-[#180C2E] text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center space-y-4">
-          <h2 className="text-3xl font-bold">Ready to Experience True Software Sovereignty?</h2>
-          <p className="text-sm text-white/70">
-            Start with our 30-Day Pass ($9) or lock in multi-year savings with zero auto-renew traps.
-          </p>
-          <div className="pt-2">
-            <a
-              href="/pricing"
-              onClick={(e) => handleNav(e, '/pricing')}
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-[#180C2E] bg-white hover:bg-[#F5F3FF] rounded-xl transition-all"
-            >
-              <span>Explore Pricing & Seat Packs</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
