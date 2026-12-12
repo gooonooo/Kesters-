@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel CRM",
+  "description": "The CRM you pay for once—1 to 4 years upfront, zero auto-renew traps. Built with Bring Your Own Storage (BYOS) and Bring Your Own Key (BYOK) AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

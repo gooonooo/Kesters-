@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        try {
+          var origDefine = Object.defineProperty;
+          Object.defineProperty = function(obj, prop, descriptor) {
+            if (obj === window && prop === 'ethereum') {
+              try {
+                if (descriptor && typeof descriptor === 'object') {
+                  descriptor.configurable = true;
+                }
+                return origDefine.call(Object, obj, prop, descriptor);
+              } catch (_) {
+                try {
+                  if (descriptor && 'value' in descriptor) {
+                    window.ethereum = descriptor.value;
+                  }
+                } catch (__) {}
+                return window;
+              }
+            }
+            return origDefine.apply(Object, arguments);
+          };
+        } catch (_) {}
+
+        window.addEventListener(
+          'error',
+          function(e) {
+            var fn = (e && e.filename) || '';
+            var msg = (e && e.message) || '';
+            if (
+              fn.indexOf('chrome-extension://') !== -1 ||
+              fn.indexOf('moz-extension://') !== -1 ||
+              fn.indexOf('evmAsk.js') !== -1 ||
+              msg.indexOf('ethereum') !== -1 ||
+              msg.indexOf('Cannot redefine property') !== -1
+            ) {
+              e.preventDefault();
+              if (typeof e.stopImmediatePropagation === 'function') {
+                e.stopImmediatePropagation();
+              }
+              return true;
+            }
+          },
+          true
+        );
+
+        window.addEventListener(
+          'unhandledrejection',
+          function(e) {
+            var reason = (e && e.reason) || {};
+            var msg = (reason && reason.message) || String(reason);
+            var stack = (reason && reason.stack) || '';
+            if (
+              stack.indexOf('chrome-extension://') !== -1 ||
+              stack.indexOf('moz-extension://') !== -1 ||
+              stack.indexOf('evmAsk.js') !== -1 ||
+              stack.indexOf('@vite/client') !== -1 ||
+              msg.indexOf('ethereum') !== -1 ||
+              msg.indexOf('Cannot redefine property') !== -1 ||
+              msg.indexOf('WebSocket') !== -1
+            ) {
+              e.preventDefault();
+              if (typeof e.stopImmediatePropagation === 'function') {
+                e.stopImmediatePropagation();
+              }
+              return true;
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>Kestrel CRM — Pay Once Upfront (1–4 Years), Zero Auto-Renew Traps</title>
+    <meta
+      name="description"
+      content="The frontend-first CRM you pay for once—1 to 4 years upfront, zero auto-renew traps. Built with Simple & Complete Modes, BYOS cloud storage, and BYOK AI."
+    />
+    <link rel="canonical" href="https://getkestrelcrm.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kestrel CRM" />
+    <meta property="og:url" content="https://getkestrelcrm.com/" />
+    <meta property="og:title" content="Kestrel CRM — Pay Once Upfront (1–4 Years), Zero Auto-Renew Traps" />
+    <meta
+      property="og:description"
+      content="Pay once for 1–4 years with zero auto-renew traps. Keep 100% of your data in Google Drive, OneDrive, Dropbox, or Local Folder with BYOS and BYOK AI."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kestrel CRM — Pay Once Upfront (1–4 Years), Zero Auto-Renew Traps" />
+    <meta
+      name="twitter:description"
+      content="Pay once for 1–4 years with zero auto-renew traps. Keep 100% of your data in Google Drive, OneDrive, Dropbox, or Local Folder with BYOS and BYOK AI."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" id="kestrel-ld-software">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Kestrel CRM",
+        "url": "https://getkestrelcrm.com",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Windows, macOS, Linux",
+        "description": "Frontend-first CRM you pay for once (1 to 4 years upfront) with zero auto-renew traps, Bring Your Own Storage (Google Drive, OneDrive, Dropbox, Local Folder), and Bring Your Own Key AI.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "9",
+          "highPrice": "499",
+          "priceCurrency": "USD",
+          "offerCount": "5"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#FAFAFA] text-[#09090B] antialiased selection:bg-[#DDD6FE] selection:text-[#180C2E]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
